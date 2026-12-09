@@ -2,6 +2,36 @@
 
 This image contains a simple installer to be used in derived images to create the app file structure of One Identity Manager.
 
+## Which image version should I use?
+ 
+**Image tags follow the major version of Identity Manager, not the minor version.**
+ 
+### Identity Manager 10.x
+Use the `10.0` image for every 10.x release: 10.0, 10.1, 10.2 and any later 10.x release.
+ 
+We do not publish separate images for minor releases, so you will not find a `10.1` or `10.2` tag. This is expected.
+ 
+Minor releases contain bug fixes and security patches only. We rebuild the `10.0` image after each minor release, so one tag always gives you the most up to date 10.x image.
+ 
+### Identity Manager 9.x
+Older 9.x releases have one image per release. Each 9.x image works only with that exact release, so use the tag that matches your version:
+ 
+- Identity Manager 9.3: `9.3`
+- Identity Manager 9.2: `9.2`
+- Identity Manager 9.1: `9.1`
+- Identity Manager 9.0: `9.0`
+ 
+### What about `latest`?
+Today, `latest` and `10.0` are the same image. This is standard Docker practice: `latest` always points to the newest major version.
+ 
+When Identity Manager 11.0 is released, `latest` will move to the 11.0 image on release day. If you run 10.x, that image will not match your version.
+ 
+**For production, use the tag for your major version, for example `10.0`, so your image does not change unexpectedly.**
+ 
+### When you upgrade
+- **To a new minor release** (for example 10.1 to 10.2): keep the same image tag, and pull the image again to get the rebuilt version.
+- **To a new major release** (for example 10.x to 11.0): switch to the matching image tag, for example `11.0`.
+
 ## Requirements
 
 All images tagged with `windows-amd64` are compatible with Windows Server hosts. Please check the supported Windows Server version for each tag using the list below. 
